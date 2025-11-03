@@ -1,5 +1,6 @@
 package com.softlond.constructora.model;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -13,6 +14,7 @@ public class Material {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(unique = true, nullable = false)
     private String nombre;
     private String sigla;
     private Integer cantidad;
@@ -57,6 +59,16 @@ public class Material {
 
     public void setCantidad(Integer cantidad) {
         this.cantidad = cantidad;
+    }
+
+    @Override
+    public String toString() {
+        return "Material{" +
+                "id=" + id +
+                ", nombre='" + nombre + '\'' +
+                ", sigla='" + sigla + '\'' +
+                ", cantidad=" + cantidad +
+                '}';
     }
 
 }

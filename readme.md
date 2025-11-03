@@ -1,33 +1,47 @@
+curl -X POST http://localhost:8080/tipo-construccion/tp \
+    -H "Content-Type: application/json" \
+    -d '{
+        "cantidadMaterial": 200,
+        "construccionId": 1,
+        "materialId": 4
+    }' | jq
+
+
+
+
 ## Peticiones 
 ```
+curl http://localhost:8080/tipo-construccion | jq
+
 curl -X POST http://localhost:8080/materiales \
      -H "Content-Type: application/json" \
      -d '{
-           "nombre": "Madera",
-           "sigla": "Ma",
-           "cantidad": 1000
+           "nombre": "Cemento",
+           "sigla": "Ce",
+           "cantidad": 600
          }' | jq
 
 curl -X POST http://localhost:8080/construcciones \
      -H "Content-Type: application/json" \
      -d '{
            "tiempo": 2,
-           "tipo": "Lago"
+           "tipo": "Gimnasio"
          }' | jq
 
 curl -X POST http://localhost:8080/tipo-construccion \
      -H "Content-Type: application/json" \
      -d '{
-           "cantidad": 100,
+           "cantidadMaterial": 100,
            "construccionId": 1,
-           "materialId": 5
+           "materialId": 4
          }
          ' | jq
 
 ```
 ## Detales cargue
 ```
-Grava (Gr)
+• Cemento (Ce)
+• Grava (Gr)
 • Arena (Ar)
 • Madera (Ma)
 • Adobe (Ad)

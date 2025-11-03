@@ -1,10 +1,8 @@
 package com.softlond.constructora.service;
 
-import java.util.List;
-
-import com.softlond.constructora.DTO.MaterialRequest;
 import com.softlond.constructora.DTO.MaterialResponse;
+import com.softlond.constructora.model.Material;
 
-public interface IMaterialService extends BaseService<MaterialRequest, MaterialResponse, Long> {
+public interface IMaterialService extends BaseService<Material, MaterialResponse, Long> {
 
 }

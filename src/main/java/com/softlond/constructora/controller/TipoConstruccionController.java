@@ -4,18 +4,21 @@ import java.util.List;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.softlond.constructora.DTO.TipoConstruccionDTO;
+import com.softlond.constructora.DTO.TipoConstruccionRequest;
+import com.softlond.constructora.DTO.TipoConstruccionResponse;
 import com.softlond.constructora.model.Construccion;
 import com.softlond.constructora.model.Material;
 import com.softlond.constructora.model.TipoConstruccion;
 import com.softlond.constructora.repository.IConstruccionRepository;
 import com.softlond.constructora.repository.IMaterialRepository;
 import com.softlond.constructora.repository.ITipoConstruccionRepository;
+import com.softlond.constructora.service.ITipoConstruccionService;
 
 @RestController
 @RequestMapping("/tipo-construccion")
@@ -24,33 +27,41 @@ public class TipoConstruccionController {
     private final ITipoConstruccionRepository tipoConstruccionRepository;
     private final IConstruccionRepository construccionRepository;
     private final IMaterialRepository materialRepository;
+    private final ITipoConstruccionService tipoConstruccionService;
 
     public TipoConstruccionController(
             ITipoConstruccionRepository tipoConstruccionRepository,
             IConstruccionRepository construccionRepository,
-            IMaterialRepository materialRepository) {
+            IMaterialRepository materialRepository,
+            ITipoConstruccionService tipoConstruccionService) {
         this.tipoConstruccionRepository = tipoConstruccionRepository;
         this.construccionRepository = construccionRepository;
         this.materialRepository = materialRepository;
+        this.tipoConstruccionService = tipoConstruccionService;
     }
 
     @GetMapping
-    public ResponseEntity<List<TipoConstruccion>> getAll() {
-        return ResponseEntity.ok().body(tipoConstruccionRepository.findAll());
+    public ResponseEntity<List<TipoConstruccionResponse>> getAll() {
+        return ResponseEntity.ok().body(tipoConstruccionService.getAll());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<TipoConstruccionResponse> getOne(@PathVariable Long id){
+        return ResponseEntity.ok().body(tipoConstruccionService.getOne(id));
     }
 
     @PostMapping()
-    public ResponseEntity<TipoConstruccion> create(@RequestBody TipoConstruccionDTO tipoConstruccionDTO) {
+    public ResponseEntity<TipoConstruccion> create(@RequestBody TipoConstruccionRequest construccionRequest) {
         // Buscar las entidades Construccion y Material por sus IDs
-        Construccion construccion = construccionRepository.findById(tipoConstruccionDTO.construccionId())
+        Construccion construccion = construccionRepository.findById(construccionRequest.construccionId())
                 .orElseThrow(() -> new RuntimeException("Construcción no encontrada"));
 
-        Material material = materialRepository.findById(tipoConstruccionDTO.materialId())
+        Material material = materialRepository.findById(construccionRequest.materialId())
                 .orElseThrow(() -> new RuntimeException("Material no encontrado"));
 
         // Crear el objeto TipoConstruccion
         TipoConstruccion tipoConstruccion = new TipoConstruccion();
-        tipoConstruccion.setCantidad(tipoConstruccionDTO.cantidad());
+        tipoConstruccion.setCantidad(construccionRequest.cantidadMaterial());
         tipoConstruccion.setConstruccion(construccion);
         tipoConstruccion.setMaterial(material);
 
@@ -70,4 +81,10 @@ public class TipoConstruccionController {
         return ResponseEntity.ok().body(newTipoConstruccion);
 
     }
+
+    @PostMapping("/tp")
+    public ResponseEntity<TipoConstruccionResponse> test(@RequestBody TipoConstruccionRequest construccionRequest){
+        return ResponseEntity.ok().body(tipoConstruccionService.create(construccionRequest));
+    }
+
 }
