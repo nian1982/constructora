@@ -1,0 +1,127 @@
+[
+  {
+    "cantidadMaterial": 100,
+    "construccionId": 1,
+    "materialId": 1 
+  },
+  {
+    "cantidadMaterial": 50,
+    "construccionId": 1,
+    "materialId": 2 
+  },
+  {
+    "cantidadMaterial": 90,
+    "construccionId": 1,
+    "materialId": 3 
+  },
+  {
+    "cantidadMaterial": 20,
+    "construccionId": 1,
+    "materialId": 4  
+  },
+  {
+    "cantidadMaterial": 100,
+    "construccionId": 1,
+    "materialId": 5 
+  },
+  {
+    "cantidadMaterial": 50,
+    "construccionId": 2,
+    "materialId": 1
+  },
+  {
+    "cantidadMaterial": 60,
+    "construccionId": 2,
+    "materialId": 2
+  },
+  {
+    "cantidadMaterial": 80,
+    "construccionId": 2,
+    "materialId": 3
+  },
+  {
+    "cantidadMaterial": 10,
+    "construccionId": 2,
+    "materialId": 4
+  },
+  {
+    "cantidadMaterial": 20,
+    "construccionId": 2,
+    "materialId": 5
+  },
+  {
+    "cantidadMaterial": 20,
+    "construccionId": 3,
+    "materialId": 1
+  },
+  {
+    "cantidadMaterial": 20,
+    "construccionId": 3,
+    "materialId": 2
+  },
+  {
+    "cantidadMaterial": 20,
+    "construccionId": 3,
+    "materialId": 3
+  },
+  {
+    "cantidadMaterial": 20,
+    "construccionId": 3,
+    "materialId": 4
+  },
+  {
+    "cantidadMaterial": 20,
+    "construccionId": 3,
+    "materialId": 5
+  },
+  {
+    "cantidadMaterial": 200,
+    "construccionId": 4,
+    "materialId": 1
+  },
+  {
+    "cantidadMaterial": 100,
+    "construccionId": 4,
+    "materialId": 2
+  },
+  {
+    "cantidadMaterial": 180,
+    "construccionId": 4,
+    "materialId": 3
+  },
+  {
+    "cantidadMaterial": 40,
+    "construccionId": 4,
+    "materialId": 4
+  },
+  {
+    "cantidadMaterial": 200,
+    "construccionId": 4,
+    "materialId": 5
+  },
+  {
+    "cantidadMaterial": 50,
+    "construccionId": 5,
+    "materialId": 1
+  },
+  {
+    "cantidadMaterial": 25,
+    "construccionId": 5,
+    "materialId": 2
+  },
+  {
+    "cantidadMaterial": 45,
+    "construccionId": 5,
+    "materialId": 3
+  },
+  {
+    "cantidadMaterial": 10,
+    "construccionId": 5,
+    "materialId": 4
+  },
+  {
+    "cantidadMaterial": 50,
+    "construccionId": 5,
+    "materialId": 5
+  }
+]

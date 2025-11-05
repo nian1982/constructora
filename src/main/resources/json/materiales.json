@@ -1,0 +1,27 @@
+[
+  {
+    "nombre": "Cemento",
+    "sigla": "Ce",
+    "cantidad": 600
+  },
+  {
+    "nombre": "Grava",
+    "sigla": "Gr",
+    "cantidad": 750
+  },
+  {
+    "nombre": "Arena",
+    "sigla": "Ar",
+    "cantidad": 550
+  },
+  {
+    "nombre": "Madera",
+    "sigla": "Ma",
+    "cantidad": 500
+  },
+  {
+    "nombre": "Adobe",
+    "sigla": "Ad",
+    "cantidad": 630
+  }
+]

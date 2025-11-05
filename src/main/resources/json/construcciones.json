@@ -1,0 +1,22 @@
+[
+    {
+        "tiempo": 3,
+        "tipo": "Casa"
+    },
+    {
+        "tiempo": 2,
+        "tipo": "Lago"
+    },
+    {
+        "tiempo": 1,
+        "tipo": "Cancha de fútbol"
+    },
+    {
+        "tiempo": 6,
+        "tipo": "Edificio"
+    },
+    {
+        "tiempo": 2,
+        "tipo": "Gimnasio"
+    }
+]

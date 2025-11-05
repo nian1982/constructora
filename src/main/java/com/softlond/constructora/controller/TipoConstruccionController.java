@@ -46,7 +46,7 @@ public class TipoConstruccionController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<TipoConstruccionResponse> getOne(@PathVariable Long id){
+    public ResponseEntity<TipoConstruccionResponse> getOne(@PathVariable Long id) {
         return ResponseEntity.ok().body(tipoConstruccionService.getOne(id));
     }
 
@@ -73,18 +73,31 @@ public class TipoConstruccionController {
     }
 
     @PostMapping("/test")
-    public ResponseEntity<TipoConstruccion> create(@RequestBody TipoConstruccion
-        tipoConstruccion) {
+    public ResponseEntity<TipoConstruccion> create(@RequestBody TipoConstruccion tipoConstruccion) {
         System.out.println("tipoConstruccion: " + tipoConstruccion);
-        TipoConstruccion newTipoConstruccion =
-        tipoConstruccionRepository.save(tipoConstruccion);
+        TipoConstruccion newTipoConstruccion = tipoConstruccionRepository.save(tipoConstruccion);
         return ResponseEntity.ok().body(newTipoConstruccion);
 
     }
 
     @PostMapping("/tp")
-    public ResponseEntity<TipoConstruccionResponse> test(@RequestBody TipoConstruccionRequest construccionRequest){
+    public ResponseEntity<TipoConstruccionResponse> test(@RequestBody TipoConstruccionRequest construccionRequest) {
         return ResponseEntity.ok().body(tipoConstruccionService.create(construccionRequest));
+    }
+
+    @GetMapping("/test/{id}")
+    public ResponseEntity<List<TipoConstruccion>> getByConstruccionId(@PathVariable Long id) {
+        // Obtenemos la lista de TipoConstruccion por el id de construccion
+        List<TipoConstruccion> tipoConstruccionList = tipoConstruccionRepository.findByConstruccionId(id);
+
+        // Verificamos si encontramos resultados
+        if (tipoConstruccionList.isEmpty()) {
+            // Si no se encuentran resultados, devolvemos un 404 Not Found
+            return ResponseEntity.notFound().build();
+        }
+
+        // Si encontramos resultados, devolvemos un 200 OK con la lista
+        return ResponseEntity.ok(tipoConstruccionList);
     }
 
 }
