@@ -1,4 +1,4 @@
-package com.softlond.constructora.enums;
+package com.softlond.constructora.model.enums;
 
 public enum Estado {
     EN_PROGRESO,

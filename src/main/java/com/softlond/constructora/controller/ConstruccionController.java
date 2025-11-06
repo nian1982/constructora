@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -33,17 +34,20 @@ public class ConstruccionController {
         this.construccionService = construccionService;
     }
 
+    @PreAuthorize("hasAnyRole('ARQUITECTO','USUARIO')")
     @GetMapping
     public ResponseEntity<List<Construccion>> getAll() {
         return ResponseEntity.ok().body(construccionService.getAll());
     }
 
+    @PreAuthorize("hasRole('ARQUITECTO')")
     @PostMapping
     public ResponseEntity<Construccion> create(@RequestBody Construccion construccion) {
         Construccion newConstruccion = construccionService.create(construccion);
         return ResponseEntity.ok().body(newConstruccion);
     }
 
+    @PreAuthorize("hasAnyRole('ARQUITECTO','USUARIO')")
     @GetMapping("/{id}")
     public ResponseEntity<Construccion> getOne(@PathVariable Long id) {
         Construccion construccion = construccionRepository.findById(id).orElseThrow(
@@ -51,6 +55,7 @@ public class ConstruccionController {
         return ResponseEntity.ok().body(construccion);
     }
 
+    @PreAuthorize("hasRole('ARQUITECTO')")
     @DeleteMapping("/{id}")
     public ResponseEntity<ApiResponse<String>> delete(@PathVariable Long id) {
         construccionService.delete(id);

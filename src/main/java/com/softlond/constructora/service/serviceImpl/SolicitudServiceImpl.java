@@ -10,10 +10,10 @@ import com.softlond.constructora.exception.SinStockMaterialException;
 import com.softlond.constructora.model.Solicitud;
 import com.softlond.constructora.repository.ISolicitudRepository;
 import com.softlond.constructora.service.ISolicitudservice;
-import com.softlond.constructora.enums.Estado;
 import com.softlond.constructora.repository.ITipoConstruccionRepository;
 import com.softlond.constructora.repository.IMaterialRepository;
 import com.softlond.constructora.model.TipoConstruccion;
+import com.softlond.constructora.model.enums.Estado;
 import com.softlond.constructora.model.Material;
 import org.springframework.transaction.annotation.Transactional;
 

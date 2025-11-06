@@ -11,7 +11,7 @@ public interface ISolicitudRepository extends JpaRepository<Solicitud, Long> {
 
     boolean existsByCoordenadaXAndCoordenadaY(double coordenadaX, double coordenadaY);
 
-    boolean existsByCoordenadaXAndCoordenadaYAndEstadoIn(double coordenadaX, double coordenadaY, List<com.softlond.constructora.enums.Estado> estados);
+    boolean existsByCoordenadaXAndCoordenadaYAndEstadoIn(double coordenadaX, double coordenadaY, List<com.softlond.constructora.model.enums.Estado> estados);
 
     @Query(value = "SELECT s.coordenadax, s.coordenaday, s.estado, s.fecha_solicitud, s.fecha_inicio, s.fecha_finalizacion, " +
                    "c.id AS construccion_id, c.tipo AS construccion_tipo, " +

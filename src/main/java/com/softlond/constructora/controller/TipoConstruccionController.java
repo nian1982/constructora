@@ -3,6 +3,7 @@ package com.softlond.constructora.controller;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -40,16 +41,19 @@ public class TipoConstruccionController {
         this.tipoConstruccionService = tipoConstruccionService;
     }
 
+    @PreAuthorize("hasAnyRole('ARQUITECTO','USUARIO')")
     @GetMapping
     public ResponseEntity<List<TipoConstruccionResponse>> getAll() {
         return ResponseEntity.ok().body(tipoConstruccionService.getAll());
     }
 
+    @PreAuthorize("hasAnyRole('ARQUITECTO','USUARIO')")
     @GetMapping("/{id}")
     public ResponseEntity<TipoConstruccionResponse> getOne(@PathVariable Long id) {
         return ResponseEntity.ok().body(tipoConstruccionService.getOne(id));
     }
 
+    @PreAuthorize("hasRole('ARQUITECTO')")
     @PostMapping()
     public ResponseEntity<TipoConstruccion> create(@RequestBody TipoConstruccionRequest construccionRequest) {
         // Buscar las entidades Construccion y Material por sus IDs
@@ -72,6 +76,7 @@ public class TipoConstruccionController {
         return ResponseEntity.ok().body(newTipoConstruccion);
     }
 
+    @PreAuthorize("hasRole('ARQUITECTO')")
     @PostMapping("/test")
     public ResponseEntity<TipoConstruccion> create(@RequestBody TipoConstruccion tipoConstruccion) {
         System.out.println("tipoConstruccion: " + tipoConstruccion);
@@ -85,6 +90,7 @@ public class TipoConstruccionController {
         return ResponseEntity.ok().body(tipoConstruccionService.create(construccionRequest));
     }
 
+    @PreAuthorize("hasAnyRole('ARQUITECTO','USUARIO')")
     @GetMapping("/test/{id}")
     public ResponseEntity<List<TipoConstruccion>> getByConstruccionId(@PathVariable Long id) {
         // Obtenemos la lista de TipoConstruccion por el id de construccion

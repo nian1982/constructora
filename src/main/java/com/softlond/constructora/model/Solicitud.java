@@ -2,7 +2,7 @@ package com.softlond.constructora.model;
 
 import java.time.LocalDateTime;
 
-import com.softlond.constructora.enums.Estado;
+import com.softlond.constructora.model.enums.Estado;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

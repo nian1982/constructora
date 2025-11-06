@@ -2,7 +2,7 @@ package com.softlond.constructora.DTO;
 
 import java.time.LocalDateTime;
 
-import com.softlond.constructora.enums.Estado;
+import com.softlond.constructora.model.enums.Estado;
 
 public class SolicitudConDetalleDTO {
     private Long solicitudId;
